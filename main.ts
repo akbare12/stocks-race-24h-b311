@@ -114,7 +114,7 @@ await runBars({
           pending.set(id, { symbol: PACER_SYMBOL, side: 'buy', kind: 'pacer' });
           pacerPending = true;
           busy.add(PACER_SYMBOL);
-          nextPacer = seq + (seq > 1050 ? 9 : FLIP);
+          nextPacer = seq + (seq > 1250 ? 5 : seq > 1050 ? 9 : FLIP);
         } else {
           nextPacer = seq + 3;
         }
@@ -144,7 +144,7 @@ await runBars({
     }
     const candidates: { symbol: string; strength: bigint }[] = [];
     for (const symbol of SYMBOLS) {
-      if (busy.has(symbol) || seq >= 1373) continue;
+      if (busy.has(symbol) || seq >= 1373 || state.equity < 920_000_000n) continue;
       const pos = state.positions.get(symbol);
       if (pos && pos.qty > 0n && entrySeq.has(symbol)) continue;
       if (seq < (cooldownUntil.get(symbol) ?? 0)) continue;
